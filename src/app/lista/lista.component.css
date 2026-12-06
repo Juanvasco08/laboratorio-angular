@@ -1,0 +1,107 @@
+/* ============================================================
+   lista.component.css - NUEVO COMPONENTE (ESTILOS)
+   ============================================================ */
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cabecera h2 { margin: 0; }
+
+.insignia {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--color-fondo-app);
+  background: var(--suave);
+}
+
+.progreso {
+  height: 8px;
+  margin: 14px 0;
+  border-radius: 999px;
+  background: var(--borde);
+  overflow: hidden;
+}
+
+.relleno {
+  height: 100%;
+  background: var(--color-fondo-app);
+  transition: width 0.4s ease;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.fila {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  text-align: left;
+  color: inherit;
+  background: #fff;
+  border: 2px solid var(--borde);
+  border-radius: 14px;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.fila:hover {
+  transform: translateX(4px);
+  border-color: var(--color-fondo-app);
+}
+
+/* Estado "hecho": se resalta con el color del fondo */
+.fila.hecho {
+  background: var(--suave);
+  border-color: var(--color-fondo-app);
+}
+
+.fila.hecho strong { text-decoration: line-through; }
+
+.posicion {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-fondo-app);
+}
+
+.emoji { font-size: 1.5rem; }
+
+.texto { flex: 1; display: grid; }
+.texto small { color: var(--tinta-suave); }
+
+.estado { font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+
+.vacio, .pista { color: var(--tinta-suave); }
+.pista { margin-bottom: 0; text-align: center; }
+
+.celebracion {
+  margin-bottom: 0;
+  padding: 12px;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 12px;
+  background: #dcfce7;
+}
+
+/* En celular ocultamos el texto del estado para que quepa todo */
+@media (max-width: 480px) {
+  .estado { display: none; }
+}

@@ -1,0 +1,45 @@
+<!-- ============================================================
+     lista.component.html - NUEVO COMPONENTE (VISTA)
+     ============================================================ -->
+<section class="tarjeta">
+  <header class="cabecera">
+    <h2>{{ titulo }}</h2>
+    <span class="insignia">{{ completados.length }}/{{ items.length }} hechos</span>
+  </header>
+
+  <div class="progreso">
+    <div class="relleno" [style.width.%]="progreso"></div>
+  </div>
+
+  <ul>
+    <!-- @for recorre el arreglo "items".
+         track item.id -> le dice a Angular cómo identificar cada elemento
+         let i = $index -> posición del elemento (empieza en 0) -->
+    @for (item of items; track item.id; let i = $index) {
+      <li>
+        <button
+          type="button"
+          class="fila"
+          [class.hecho]="estaCompletado(item.id)"
+          (click)="alternar(item.id)">
+          <span class="posicion">{{ i + 1 }}</span>
+          <span class="emoji">{{ item.emoji }}</span>
+          <span class="texto">
+            <strong>{{ item.nombre }}</strong>
+            <small>{{ item.detalle }}</small>
+          </span>
+          <span class="estado">{{ estaCompletado(item.id) ? '✅ Hecho' : 'Pendiente' }}</span>
+        </button>
+      </li>
+    } @empty {
+      <!-- @empty se muestra si el arreglo viene vacío -->
+      <li class="vacio">No hay elementos todavía 👀</li>
+    }
+  </ul>
+
+  @if (progreso === 100) {
+    <p class="celebracion">🏆 ¡Laboratorio completado! Eres imparable.</p>
+  } @else {
+    <p class="pista">💡 Toca un reto para marcarlo como hecho.</p>
+  }
+</section>
