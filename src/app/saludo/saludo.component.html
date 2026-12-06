@@ -1,0 +1,25 @@
+<!-- ============================================================
+     saludo.component.html - COMPONENTE HIJO (VISTA)
+     ============================================================ -->
+<section class="tarjeta">
+  <h2>👋 Contador de energía</h2>
+
+  <!-- [class.cero] agrega la clase "cero" solo cuando el contador vale 0 -->
+  <div class="pantalla" [class.cero]="contador === 0">
+    <span class="numero">{{ contador }}</span>
+    <span class="nivel">{{ nivel }}</span>
+  </div>
+
+  <!-- Barra de energía: el ancho sale del getter "energia" -->
+  <div class="barra">
+    <div class="relleno" [style.width.%]="energia"></div>
+  </div>
+
+  <div class="acciones">
+    <!-- [disabled] desactiva el botón cuando no tiene sentido usarlo -->
+    <button type="button" class="boton secundario" (click)="restar()" [disabled]="contador === 0">−1</button>
+    <button type="button" class="boton" (click)="sumar()">+1</button>
+    <!-- EJERCICIO 4: botón de reset -->
+    <button type="button" class="boton reset" (click)="resetear()" [disabled]="contador === 0">♻️ Reset</button>
+  </div>
+</section>

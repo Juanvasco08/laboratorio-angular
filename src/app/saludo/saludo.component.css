@@ -1,0 +1,53 @@
+/* ============================================================
+   saludo.component.css - COMPONENTE HIJO (ESTILOS)
+   ============================================================
+   Fíjate: usamos var(--color-fondo-app) aunque este componente
+   NO la define. La hereda del padre (EJERCICIO 5), así que
+   cuando cambias el fondo, este contador también cambia de color.
+   ============================================================ */
+
+h2 { margin-top: 0; }
+
+.pantalla {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--color-fondo-app);
+  color: #fff;
+  transition: background 0.4s, transform 0.3s;
+}
+
+.numero {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.nivel { font-weight: 600; opacity: 0.9; }
+
+/* Cambio visual cuando el contador vuelve a 0 (EJERCICIO 4) */
+.pantalla.cero {
+  background: var(--tinta);
+  transform: scale(0.97);
+}
+
+.barra {
+  height: 10px;
+  margin: 14px 0;
+  border-radius: 999px;
+  background: var(--borde);
+  overflow: hidden;
+}
+
+.relleno {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #facc15, #f97316, #ef4444);
+  transition: width 0.4s ease;
+}
+
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+.acciones .boton { flex: 1; }
+
+.reset { background: var(--tinta); }
