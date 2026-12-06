@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- ============================================================
+     index.html - LA PÁGINA HTML "CONTENEDORA"
+     ============================================================
+     Esta es la única página HTML real de toda la aplicación.
+     Angular es una SPA (Single Page Application): no hay más archivos
+     HTML. Toda la interfaz se construye DENTRO de este único HTML
+     por medio de componentes.
+
+     Fíjate en <app-root></app-root>: esa etiqueta NO existe en HTML.
+     Es una etiqueta personalizada de Angular. Angular la reemplazará
+     en tiempo de ejecución con todo el contenido del componente raíz.
+     ============================================================ -->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Laboratorio Angular</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <!-- Tipografía "Outfit" de Google Fonts (si no carga, se usa Segoe UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Si Angular todavía no arrancó, mostramos un mensaje simple -->
+    <app-root>Cargando la aplicación Angular...</app-root>
+  </body>
+</html>

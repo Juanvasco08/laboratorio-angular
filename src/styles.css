@@ -1,0 +1,79 @@
+/* ============================================================
+   styles.css - ESTILOS GLOBALES
+   ============================================================
+   Este CSS se aplica a TODA la aplicación (a diferencia del
+   CSS dentro de un componente, que solo afecta a ese componente).
+   Úsalo solo para resets, tipografías, variables y piezas
+   que se repiten en varios componentes (tarjeta y botón).
+   ============================================================ */
+
+/* Variables de diseño (custom properties) disponibles en toda la app */
+:root {
+  /* EJERCICIO 5: valor por defecto. El componente padre lo sobrescribe
+     con [style.--color-fondo-app]="colorFondo" */
+  --color-fondo-app: #4f46e5;
+
+  --tinta: #14112b;          /* texto principal */
+  --tinta-suave: #5b5873;    /* texto secundario */
+  --borde: #e7e5f0;          /* bordes y fondos de barras */
+  --suave: #eef2ff;          /* color clarito (el padre lo recalcula) */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', 'Segoe UI', Tahoma, sans-serif;
+  background: var(--color-fondo-app);
+  color: var(--tinta);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  color: var(--tinta);
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Tarjeta blanca reutilizable (la usan app, saludo y lista) */
+.tarjeta {
+  padding: 22px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+/* Botón principal reutilizable: toma el color del fondo elegido */
+.boton {
+  padding: 10px 18px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-fondo-app);
+  border: none;
+  border-radius: 12px;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.boton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.boton:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.boton.secundario {
+  color: var(--tinta);
+  background: var(--borde);
+}
