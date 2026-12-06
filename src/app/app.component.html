@@ -1,0 +1,90 @@
+<!-- ============================================================
+     app.component.html - COMPONENTE RAÍZ (VISTA)
+     ============================================================
+     EJERCICIO 1: aquí solo va el HTML. Los datos y métodos que
+     usamos ({{ titulo }}, contador(), cambiarFondo()...) viven en
+     app.component.ts y los estilos en app.component.css.
+     ============================================================ -->
+
+<!-- EJERCICIO 5: el PADRE le da valor a la variable CSS --color-fondo-app.
+     Todo lo que esté dentro (incluidos los hijos) puede usarla. -->
+<div class="escenario" [style.--color-fondo-app]="colorFondo">
+  <main class="tablero">
+
+    <!-- ===== Encabezado con el título en vivo (EJERCICIO 2) ===== -->
+    <header class="tarjeta hero">
+      <!-- Interpolación: muestra "titulo". Si está vacío, mostramos una pista -->
+      <h1>{{ titulo || 'Escribe un título ✍️' }}</h1>
+      <p class="subtitulo">Escribe abajo y mira cómo el título cambia en tiempo real.</p>
+
+      <div class="campo">
+        <label for="titulo">✏️ Nombre de tu tablero</label>
+        <div class="fila-campo">
+          <!-- Two-way binding: el input lee Y escribe la propiedad "titulo".
+               (ngModelChange) se dispara en cada tecla: lo usamos para guardar la hora -->
+          <input
+            id="titulo"
+            type="text"
+            [(ngModel)]="titulo"
+            (ngModelChange)="registrarCambioTitulo('Lo actualizaste')"
+            placeholder="Ej: Laboratorio de ideas 🚀"
+            maxlength="40" />
+          <button type="button" class="boton" (click)="tituloSorpresa()">🎲 Sorpréndeme</button>
+        </div>
+        <small>{{ titulo.length }}/40 caracteres</small>
+      </div>
+
+      <!-- Solo aparece cuando el título ya cambió al menos una vez -->
+      @if (mensajeTitulo) {
+        <p class="hora">🕒 {{ mensajeTitulo }}</p>
+      }
+    </header>
+
+    <div class="rejilla">
+      <!-- ===== Contador (componente hijo) ===== -->
+      <!-- [contador] manda el valor al hijo; (incrementar), (decrementar)
+           y (reiniciar) escuchan los eventos que emite el hijo -->
+      <app-saludo
+        [contador]="contador()"
+        (incrementar)="contadorActualizado($event)"
+        (decrementar)="contadorActualizado($event)"
+        (reiniciar)="reiniciarContador()">
+      </app-saludo>
+
+      <!-- ===== Selector de color de fondo (EJERCICIO 5) ===== -->
+      <section class="tarjeta pintura">
+        <h2>🎨 Pinta el escenario</h2>
+        <p>Elige un color: el padre actualiza la variable CSS y todo se pinta.</p>
+
+        <div class="muestras">
+          @for (opcion of paleta; track opcion.color) {
+            <button
+              type="button"
+              class="muestra"
+              [style.background]="opcion.color"
+              [class.activa]="opcion.color === colorFondo"
+              [title]="opcion.nombre"
+              (click)="cambiarFondo(opcion.color)">
+            </button>
+          }
+        </div>
+
+        <code>--color-fondo-app: {{ colorFondo }};</code>
+      </section>
+    </div>
+
+    <!-- Bloque de control @if (ya venía en el proyecto base) -->
+    @if (contador() >= 3) {
+      <p class="logro">🎉 ¡Combo x{{ contador() }}! Has hecho clic 3 veces o más.</p>
+    }
+
+    <!-- ===== Lista de retos (EJERCICIO 3) ===== -->
+    <!-- [items] le pasa el arreglo "retos" al @Input() del hijo -->
+    <app-lista [items]="retos" titulo="🧪 Retos del laboratorio"></app-lista>
+  </main>
+
+  <!-- EJERCICIO 4: aviso breve al reiniciar el contador -->
+  @if (mensajeReset) {
+    <p class="aviso">{{ mensajeReset }}</p>
+  }
+</div>

@@ -1,0 +1,145 @@
+/* ============================================================
+   app.component.css - COMPONENTE RAÍZ (ESTILOS)
+   ============================================================
+   EJERCICIO 1: los estilos del componente raíz viven aquí.
+   EJERCICIO 5: el fondo usa la variable --color-fondo-app,
+   que el padre actualiza desde el HTML con [style.--color-fondo-app].
+   ============================================================ */
+
+/* Escenario: ocupa toda la pantalla y se pinta con la variable CSS */
+.escenario {
+  min-height: 100vh;
+  padding: 40px 16px;
+  background-color: var(--color-fondo-app);
+  /* Brillos suaves encima del color para darle profundidad */
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.28), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(0, 0, 0, 0.30), transparent 45%);
+  transition: background-color 0.6s ease;   /* el cambio de color se anima */
+
+  /* Versión clarita del color elegido (para insignias y focos).
+     Se declara AQUÍ porque es donde el padre pone --color-fondo-app;
+     los componentes hijos la heredan automáticamente. */
+  --suave: color-mix(in srgb, var(--color-fondo-app) 14%, white);
+}
+
+.tablero {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+/* ----- Encabezado ----- */
+.hero { text-align: center; }
+
+.hero h1 {
+  margin: 0 0 4px;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.1;
+  word-break: break-word;
+}
+
+.subtitulo { margin: 0 0 18px; color: var(--tinta-suave); }
+
+.campo { display: grid; gap: 6px; text-align: left; }
+.campo label { font-weight: 700; }
+.campo small { color: var(--tinta-suave); }
+
+.fila-campo { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.fila-campo input {
+  flex: 1 1 220px;
+  padding: 12px 14px;
+  font: inherit;
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fila-campo input:focus {
+  border-color: var(--color-fondo-app);
+  box-shadow: 0 0 0 4px var(--suave);
+}
+
+/* Hora de la última actualización del título */
+.hora {
+  margin: 14px 0 0;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: var(--color-fondo-app);
+  background: var(--suave);
+}
+
+/* ----- Rejilla de 2 columnas (1 en celular) ----- */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* ----- Selector de color ----- */
+.pintura h2 { margin-top: 0; }
+.pintura p { color: var(--tinta-suave); margin-top: 0; }
+
+.muestras { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+
+.muestra {
+  width: 42px;
+  height: 42px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+.muestra:hover { transform: scale(1.12); }
+.muestra.activa { transform: scale(1.15); outline: 3px solid var(--tinta); }
+
+.pintura code {
+  display: block;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--tinta);
+  color: #a5f3fc;
+  font-size: 0.85rem;
+}
+
+/* ----- Mensajes ----- */
+.logro {
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 14px;
+  background: #fef9c3;
+  animation: entrar 0.4s ease;
+}
+
+/* Aviso flotante del reset (EJERCICIO 4) */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  animation: subir 0.35s ease;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
